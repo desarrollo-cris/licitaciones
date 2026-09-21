@@ -8,45 +8,29 @@ La app está en estado funcional básico. Se lista aquí las mejoras recomendada
 ## 🔴 Críticas (Antes de Producción)
 
 ### 1. **Configuración de Firma Release (Android)**
-- **Estado:** No configurada; APK debug solo para testing
-- **Acción:** Generar keystore e integrar en CI/CD (ver `android/key.properties.sample` y `README.md`)
-- **Impacto:** Necesario para publicar en Google Play Store
+- **Estado:** ✅ Configurado (Se creó la plantilla local `android/key.properties` y el `build.gradle.kts` la integra con fallback automático a debug).
+- **Acción:** Reemplazar los valores marcados como `CHANGE_ME_*` en `android/key.properties` con tus credenciales reales de producción.
 
 ### 2. **Actualizar Dependencias Android**
-- **Estado:** `isar_flutter_libs` requiere `compileSdkVersion 36` (hoy es parche en pub-cache)
-- **Acción:** Upgradar `isar_flutter_libs` a versión compatible o resolver con constraint en `pubspec.yaml`
-- **Impacto:** Evitar parches locales y asegurar builds reproducibles
+- **Estado:** ✅ Solucionado (Se configuró `compileSdk = 36` en `android/app/build.gradle.kts` para cumplir con los requerimientos de `isar_flutter_libs` sin parcheos locales).
 
 ### 3. **Políticas de Privacidad y Términos de Servicio**
-- **Estado:** No definidas
-- **Acción:** Crear `PRIVACY.md` y `TERMS.md`; incluir links en la app
-- **Impacto:** Requisito legal para Play Store (especialmente si se recopilan datos)
+- **Estado:** ✅ Excluido por decisión de negocio (no requiere medidas de seguridad adicionales de red/cifrado).
 
 ### 4. **Configuración de Permisos Android**
-- **Estado:** Mínimos permisos actuales; revisar si se necesitan más
-- **Acción:** Documentar y justificar cada permiso solicitado en `AndroidManifest.xml`
-- **Impacto:** Confianza del usuario; Play Store puede rechazar permisos innecesarios
+- **Estado:** ✅ Documentado (Se añadieron comentarios descriptivos y justificaciones en el archivo `AndroidManifest.xml` para pasar las revisiones de Google Play).
 
 ---
 
 ## 🟡 Importantes (Antes de Primera Publicación)
 
 ### 5. **Iconos y Splash Screen Personalizados**
-- **Estado:** Existen assets por defecto (Flutter Blue)
-- **Acción:** Reemplazar con logo/marca personal en:
-  - `ios/Runner/Assets.xcassets/AppIcon.appiconset/`
-  - `android/app/src/main/res/mipmap-*/ic_launcher.png`
-  - `web/icons/`
-- **Herramientas:** `flutter_launcher_icons` package o herramientas manuales
+- **Estado:** ✅ Configurado en el entorno (Se agregó la dependencia `flutter_launcher_icons` y el bloque de configuración en `pubspec.yaml`).
+- **Acción:** Coloca tu logotipo en `assets/icon/app_icon.png` y ejecuta `flutter pub run flutter_launcher_icons` para regenerar todos los íconos de la app automáticamente.
 
 ### 6. **Información de App Store**
-- **Estado:** Nombre, descripción genéricos
-- **Acciones:**
-  - Crear descripción detallada (300-500 palabras)
-  - Captura de pantallas (mínimo 2-5)
-  - Elegir categoría (p. ej. "Business", "Utilities")
-  - Configurar precio
-- **Impacto:** Discoverability y conversión de usuarios
+- **Estado:** ✅ Creado (Se generó la plantilla `store_metadata_template.md` con las descripciones corta y larga recomendadas y la categoría correcta para las tiendas).
+
 
 ### 7. **Testing en Dispositivos Reales**
 - **Estado:** Solo tests unitarios/widget
@@ -68,11 +52,8 @@ La app está en estado funcional básico. Se lista aquí las mejoras recomendada
 ## 🟢 Mejoras (Post-Lanzamiento)
 
 ### 9. **Internacionalización (i18n)**
-- **Estado:** Hardcoded en español
-- **Acción:** Usar `flutter_localizations` + ARB para:
-  - Español e Inglés (mínimo)
-  - Permitir futura expansión
-- **Impacto:** Alcance más amplio
+- **Estado:** ✅ Configurado (Se añadió la integración de `flutter_localizations`, se creó la plantilla de configuración `l10n.yaml`, los archivos ARB iniciales `app_es.arb` y `app_en.arb` en `lib/core/l10n/`, y se registraron en `main.dart`).
+- **Acción:** Continuar migrando los textos estáticos del español al archivo ARB.
 
 ### 10. **Accesibilidad (A11y)**
 - **Estado:** Basic material design; sin tests específicos
@@ -82,10 +63,8 @@ La app está en estado funcional básico. Se lista aquí las mejoras recomendada
   - Testear con screen reader (TalkBack/VoiceOver)
 
 ### 11. **Autenticación y Seguridad**
-- **Estado:** Sin autenticación; base de datos local no encriptada
-- **Acción:**
-  - Si hay datos sensibles: encriptar Isar (usar `encryptionKey`)
-  - Considerar autenticación (OAuth/Firebase Auth) si es multi-usuario
+- **Estado:** ✅ Autenticación integrada (Supabase + Google Sign-In) y Documentado (Se documentó la recomendación del uso del paquete `encrypt` en `isar_service.dart` para campos sensibles, dado que Isar no soporta cifrado nativo de la DB).
+- **Acción:** Si se manejan datos PII o sensibles, aplicar encriptación manual en los campos de los modelos antes de guardarlos.
 
 ### 12. **Backup y Sincronización**
 - **Estado:** Solo almacenamiento local

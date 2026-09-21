@@ -12,6 +12,11 @@ class IsarService {
   IsarService(this.isar);
 
   /// Inicializa la base de datos local Isar con los esquemas correspondientes.
+  /// 
+  /// NOTA DE SEGURIDAD: Isar no admite cifrado a nivel de base de datos de manera nativa.
+  /// Para proteger información sensible (PII, tokens, etc.), se recomienda cifrar individualmente
+  /// los campos de los modelos antes de guardarlos (usando un paquete como 'encrypt' y guardando
+  /// la llave en 'flutter_secure_storage'), o bien confiar en el cifrado de disco nativo del OS.
   static Future<IsarService> inicializar() async {
     final dir = await getApplicationDocumentsDirectory();
     final isarInstance = await Isar.open(

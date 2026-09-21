@@ -1,6 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Permiso para mostrar notificaciones locales sobre recordatorios de tareas, visitas y licitaciones -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    
+    <!-- Permiso para reprogramar las notificaciones locales/alarmas de recordatorios después de reiniciar el dispositivo -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    
     <application
         android:label="Licitaciones CRM"
         android:name="${applicationName}"
