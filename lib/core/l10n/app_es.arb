@@ -1,0 +1,23 @@
+{
+  "@@locale": "es",
+  "appTitle": "Licitaciones CRM",
+  "@appTitle": {
+    "description": "El título de la aplicación"
+  },
+  "dashboardTitle": "Tablero Principal",
+  "@dashboardTitle": {
+    "description": "Título mostrado en el dashboard"
+  },
+  "loginButton": "Iniciar Sesión con Google",
+  "@loginButton": {
+    "description": "Texto en el botón de login"
+  },
+  "logoutButton": "Cerrar Sesión",
+  "@logoutButton": {
+    "description": "Texto en el botón de logout"
+  },
+  "loading": "Cargando...",
+  "@loading": {
+    "description": "Texto genérico de carga"
+  }
+}

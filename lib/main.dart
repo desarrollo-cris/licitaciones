@@ -10,6 +10,9 @@ import 'features/licitaciones/presentation/screens/licitaciones_list_screen.dart
 import 'features/visitas/presentation/screens/visitas_list_screen.dart';
 import 'features/tareas/presentation/screens/tareas_list_screen.dart';
 
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_provider.dart';
 import 'features/auth/presentation/screens/login_screen.dart';
@@ -58,6 +61,16 @@ class MyApp extends ConsumerWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: themeMode,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [
+        Locale('es'), // Español
+        Locale('en'), // Inglés
+      ],
       home: authState.isAuthenticated ? const MainNavigationScreen() : const LoginScreen(),
     );
   }

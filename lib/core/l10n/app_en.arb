@@ -1,0 +1,8 @@
+{
+  "@@locale": "en",
+  "appTitle": "Bids CRM",
+  "dashboardTitle": "Main Dashboard",
+  "loginButton": "Sign In with Google",
+  "logoutButton": "Sign Out",
+  "loading": "Loading..."
+}
